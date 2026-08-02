@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Award</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+.card{width:min(90%,650px);background:rgba(255,255,255,.08);padding:28px;border-radius:20px;text-align:center;backdrop-filter:blur(8px)}
+button{padding:12px 28px;border:0;border-radius:30px;background:#f59e0b;color:#111;font-weight:bold;cursor:pointer}
+.hidden{display:none}.bar{height:16px;background:#233;border-radius:10px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:#22c55e}
+#letter{white-space:pre-wrap;text-align:left;min-height:220px}
+.heart,.star{position:fixed;bottom:-30px;animation:rise 6s linear forwards}.star{color:#fde047}
+@keyframes rise{to{transform:translateY(-120vh);opacity:0}}
+</style></head><body>
+<div class=card>
+<div id=s1><h1>🏆 Global Human Recognition Program</h1><p>One profile has been randomly selected for a special award.</p><button onclick="start()">Start Verification</button></div>
+<div id=s2 class=hidden><h2>Scanning...</h2><div>Kindness<div class=bar><div id=f1 class=fill></div></div></div><div>Loyalty<div class=bar><div id=f2 class=fill></div></div></div><div>Smile<div class=bar><div id=f3 class=fill></div></div></div><div>Caring<div class=bar><div id=f4 class=fill></div></div></div></div>
+<div id=s3 class=hidden><h1>🏆 Award Unlocked</h1><p><b>Recipient:</b> Sona</p><button onclick="openLetter()">Claim Award</button></div>
+<div id=s4 class=hidden><h1>💌 A Letter Just For You</h1><div id=letter></div><h2 id=end></h2></div>
+</div>
+<script>
+function anim(id,cb){let w=0,e=document.getElementById(id);let t=setInterval(()=>{w+=2;e.style.width=w+"%";if(w>=100){clearInterval(t);cb&&cb()}},25)}
+function start(){s1.classList.add('hidden');s2.classList.remove('hidden');
+anim('f1',()=>anim('f2',()=>anim('f3',()=>anim('f4',()=>{s2.classList.add('hidden');s3.classList.remove('hidden')}))))}
+function openLetter(){s3.classList.add('hidden');s4.classList.remove('hidden');fx();
+const txt=`Dear Sona,
+
+You probably thought this was just a random award website.
+
+But there was only one person I wanted to surprise.
+
+Thank you for every smile, every laugh, and every memory we've shared.
+You are one of the most precious people in my life.
+
+Happy Friendship Day! ❤️
+
+May our friendship always stay strong.
+
+— Your Best Friend,
+Deekshith`;
+let i=0;let l=document.getElementById('letter');let t=setInterval(()=>{l.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);end.textContent="🌸 Forever Friends ♾️ 💖";}},30)}
+function fx(){setInterval(()=>{let d=document.createElement('div');d.className=Math.random()>.5?'heart':'star';d.textContent=d.className=='heart'?'💖':'✨';d.style.left=Math.random()*100+'vw';d.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)},120)}
+</script></body></html>
